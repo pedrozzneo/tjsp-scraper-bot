@@ -3,6 +3,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import error as error
+import time
 
 def fill_classe(driver, classe, date):
     try:
@@ -31,6 +32,19 @@ def fill_classe(driver, classe, date):
             EC.element_to_be_clickable((By.XPATH, "//input[@type='button' and @value='Selecionar' and contains(@class, 'spwBotaoDefaultGrid')]"))
         )
         selecionarButton.click()
+        print(selecionarButton)
+        print(selecionarButton.text)
+        print(selecionarButton.get_attribute("value"))
+        print(selecionarButton.get_attribute("class"))
+        print(selecionarButton.get_attribute("id"))
+        print(selecionarButton.get_attribute("name"))
+        print(selecionarButton.get_attribute("type"))
+        print(selecionarButton.get_attribute("value"))
+        print(selecionarButton.get_attribute("class"))
+        print(selecionarButton.get_attribute("id"))
+        print(selecionarButton.get_attribute("name"))
+        print(selecionarButton.get_attribute("type"))
+        time.sleep(10)
 
     except Exception as e:
         error.log(classe, date, context= "forms -> fill_classe")
